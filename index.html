@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Tech Blog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+        .code-font { font-family: 'JetBrains Mono', monospace; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .glass-effect { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); }
+        .hover-lift { transition: transform 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-5px); }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                        accent: '#f093fb',
+                        dark: '#1a202c',
+                        'gray-850': '#1f2937'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    
+<!-- COMPONENT: Header -->
+<header id="header" class="bg-white shadow-lg sticky top-0 z-50 border-b border-gray-200">
+    <div class="container mx-auto px-6">
+        <div class="flex items-center justify-between h-20">
+            <div class="flex items-center space-x-8">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-database text-white text-xl"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-gray-800">DataTech Insights</h1>
+                        <p class="text-xs text-gray-500">Professional Data Solutions</p>
+                    </div>
+                </div>
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors">Home</a>
+                    <div class="relative group">
+                        <a href="#" class="text-gray-700 hover:text-primary font-medium flex items-center transition-colors">
+                            Services
+                            <i class="fa-solid fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white shadow-xl rounded-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                            <div class="p-4">
+                                <a href="#" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">Technology Consulting</a>
+                                <a href="#" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">Data Training</a>
+                                <a href="#" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">Events & Workshops</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors">Blog</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors">Vendors</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors">Consultants</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors">Events</a>
+                </nav>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex items-center space-x-3">
+                    <button class="px-4 py-2 text-gray-700 hover:text-primary transition-colors">
+                        <i class="fa-regular fa-bell text-lg"></i>
+                    </button>
+                    <button class="px-4 py-2 text-gray-700 hover:text-primary transition-colors">
+                        <i class="fa-regular fa-user text-lg"></i>
+                    </button>
+                </div>
+                <button class="px-6 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors font-medium">
+                    Login
+                </button>
+                <button class="px-6 py-2 bg-gradient-to-r from-primary to-secondary text-white rounded-lg hover:shadow-lg transition-all font-medium">
+                    Get Started
+                </button>
+                <button class="lg:hidden text-gray-700">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- COMPONENT: Hero Section -->
+<section id="hero" class="relative bg-gradient-to-br from-primary via-secondary to-accent h-[700px] overflow-hidden">
+    <div class="absolute inset-0 bg-black opacity-20"></div>
+    <div class="absolute inset-0">
+        <div class="absolute top-10 left-10 w-32 h-32 bg-white opacity-10 rounded-full animate-pulse"></div>
+        <div class="absolute top-40 right-20 w-24 h-24 bg-white opacity-5 rounded-full animate-pulse delay-1000"></div>
+        <div class="absolute bottom-20 left-1/3 w-40 h-40 bg-white opacity-5 rounded-full animate-pulse delay-2000"></div>
+    </div>
+    <div class="container mx-auto px-6 h-full flex items-center relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center w-full">
+            <div class="text-white">
+                <div class="inline-flex items-center px-4 py-2 bg-white bg-opacity-20 rounded-full mb-6">
+                    <i class="fa-solid fa-sparkles text-accent mr-2"></i>
+                    <span class="text-sm font-medium">2025 Modern Collection</span>
+                </div>
+                <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                    Transform Your Data
+                    <span class="bg-gradient-to-r from-accent to-white bg-clip-text text-transparent"> Journey</span>
+                </h1>
+                <p class="text-xl text-gray-200 mb-8 leading-relaxed">
+                    Unlock the power of data with our comprehensive consulting, training, and technology insights. 
+                    Join thousands of data professionals worldwide who trust our expertise.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                    <button class="px-8 py-4 bg-white text-primary rounded-xl font-semibold hover:shadow-xl transition-all hover-lift">
+                        <i class="fa-solid fa-rocket mr-2"></i>
+                        Start Your Journey
+                    </button>
+                    <button class="px-8 py-4 border-2 border-white text-white rounded-xl font-semibold hover:bg-white hover:text-primary transition-all">
+                        <i class="fa-solid fa-play mr-2"></i>
+                        Watch Demo
+                    </button>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold">50K+</div>
+                        <div class="text-sm text-gray-300">Data Professionals</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold">1000+</div>
+                        <div class="text-sm text-gray-300">Companies Served</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold">95%</div>
+                        <div class="text-sm text-gray-300">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="relative z-10">
+                    <img class="w-full h-auto max-h-96 object-cover rounded-2xl shadow-2xl" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP1.png" alt="modern data visualization dashboard with charts graphs analytics on multiple screens professional corporate style 2025 design" />
+                </div>
+                <div class="absolute -top-6 -right-6 w-full h-full bg-gradient-to-r from-accent to-white opacity-20 rounded-2xl"></div>
+            </div>
+        </div>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-gray-50 to-transparent"></div>
+</section>
+
+<!-- COMPONENT: Trust Indicators -->
+<section id="trust-indicators" class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Trusted by Industry Leaders</h2>
+            <p class="text-gray-600">Join the companies that rely on our data expertise</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-8 items-center opacity-60">
+            <div class="flex items-center justify-center">
+                <img class="h-12 w-auto" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP2.png" alt="microsoft logo corporate" />
+            </div>
+            <div class="flex items-center justify-center">
+                <img class="h-12 w-auto" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP3.png" alt="google logo corporate" />
+            </div>
+            <div class="flex items-center justify-center">
+                <img class="h-12 w-auto" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP4.png" alt="amazon logo corporate" />
+            </div>
+            <div class="flex items-center justify-center">
+                <img class="h-12 w-auto" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP5.png" alt="ibm logo corporate" />
+            </div>
+            <div class="flex items-center justify-center">
+                <img class="h-12 w-auto" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP6.png" alt="oracle logo corporate" />
+            </div>
+            <div class="flex items-center justify-center">
+                <img class="h-12 w-auto" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP7.png" alt="salesforce logo corporate" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPONENT: Featured Blog Posts -->
+<section id="featured-blog" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6">
+        <div class="flex items-center justify-between mb-12">
+            <div>
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Latest Data Insights</h2>
+                <p class="text-gray-600 text-lg">Stay ahead with cutting-edge data technology trends</p>
+            </div>
+            <button class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-secondary transition-colors">
+                View All Posts
+            </button>
+        </div>
+        
+        <!-- Banner Ad Space -->
+        <div class="bg-gradient-to-r from-gray-100 to-gray-200 rounded-xl p-8 mb-12 border-2 border-dashed border-gray-300">
+            <div class="text-center">
+                <i class="fa-solid fa-ad text-4xl text-gray-400 mb-4"></i>
+                <p class="text-gray-500 font-medium">Advertisement Space - 728x90</p>
+                <p class="text-sm text-gray-400">Premium banner placement available</p>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+                <article class="bg-white rounded-2xl shadow-lg overflow-hidden hover-lift">
+                    <div class="h-80 overflow-hidden">
+                        <img class="w-full h-full object-cover" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP8.png" alt="artificial intelligence machine learning data analysis visualization modern tech 2025" />
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="px-3 py-1 bg-primary text-white text-sm rounded-full">AI & ML</span>
+                            <span class="text-gray-500 text-sm">December 15, 2024</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4 hover:text-primary cursor-pointer">
+                            The Future of AI in Data Analytics: 2025 Predictions
+                        </h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Explore how artificial intelligence is revolutionizing data analytics and what trends will dominate 2025. 
+                            From automated insights to predictive modeling, discover the technologies shaping our data-driven future.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://leanlivingjourney.com/wp-content/uploads/2025/10/images-2.jpeg" alt="Author" class="w-10 h-10 rounded-full">
+                                <div>
+                                    <p class="font-medium text-gray-800">Dr. Sarah Chen</p>
+                                    <p class="text-sm text-gray-500">Senior Data Scientist</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 text-gray-500">
+                                <span class="flex items-center"><i class="fa-regular fa-eye mr-1"></i> 2.5K</span>
+                                <span class="flex items-center"><i class="fa-regular fa-heart mr-1"></i> 180</span>
+                                <span class="flex items-center"><i class="fa-regular fa-comment mr-1"></i> 24</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="space-y-6">
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift">
+                    <div class="h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP9.png" alt="cloud computing data warehouse architecture modern technology" />
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="px-2 py-1 bg-secondary text-white text-xs rounded-full">Cloud</span>
+                            <span class="text-gray-500 text-sm">Dec 12, 2024</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-3 hover:text-primary cursor-pointer">
+                            Modern Data Warehousing: Cloud vs On-Premise
+                        </h3>
+                        <div class="flex items-center space-x-2">
+                            <img src="https://leanlivingjourney.com/wp-content/uploads/2025/10/images-1.jpeg" alt="Author" class="w-8 h-8 rounded-full">
+                            <span class="text-sm text-gray-600">Mike Johnson</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift">
+                    <div class="h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP10.png" alt="data security cybersecurity protection encryption modern tech" />
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="px-2 py-1 bg-red-500 text-white text-xs rounded-full">Security</span>
+                            <span class="text-gray-500 text-sm">Dec 10, 2024</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-3 hover:text-primary cursor-pointer">
+                            Data Security Best Practices for 2025
+                        </h3>
+                        <div class="flex items-center space-x-2">
+                            <img src="https://leanlivingjourney.com/wp-content/uploads/2025/10/images-4.jpeg" alt="Author" class="w-8 h-8 rounded-full">
+                            <span class="text-sm text-gray-600">Emily Rodriguez</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift">
+                    <div class="h-48 overflow-hidden">
+                        <img class="w-full h-full object-cover" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP10.png" alt="business intelligence dashboard analytics charts graphs modern" />
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="px-2 py-1 bg-green-500 text-white text-xs rounded-full">BI</span>
+                            <span class="text-gray-500 text-sm">Dec 8, 2024</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-3 hover:text-primary cursor-pointer">
+                            Building Effective BI Dashboards
+                        </h3>
+                        <div class="flex items-center space-x-2">
+                            <img src="https://leanlivingjourney.com/wp-content/uploads/2025/10/images-3.jpeg" alt="Author" class="w-8 h-8 rounded-full">
+                            <span class="text-sm text-gray-600">David Kim</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPONENT: Services Showcase -->
+<section id="services" class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Comprehensive Services</h2>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                From technology consulting to hands-on training, we provide end-to-end data solutions 
+                tailored to your organization's needs.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-4 gap-8 mb-16">
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl p-8 hover-lift">
+                <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-cogs text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Technology Consulting</h3>
+                <p class="text-gray-600 mb-6">
+                    Strategic guidance for your data architecture, tool selection, and implementation roadmap.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Architecture Design</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Tool Selection</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Migration Planning</li>
+                </ul>
+                <button class="w-full py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors">
+                    Learn More
+                </button>
+            </div>
+
+            <div class="bg-gradient-to-br from-purple-50 to-pink-100 rounded-2xl p-8 hover-lift">
+                <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-graduation-cap text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Data Training</h3>
+                <p class="text-gray-600 mb-6">
+                    Comprehensive training programs to upskill your team in modern data technologies.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Hands-on Workshops</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Certification Programs</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Custom Curriculum</li>
+                </ul>
+                <button class="w-full py-3 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-colors">
+                    View Courses
+                </button>
+            </div>
+
+            <div class="bg-gradient-to-br from-green-50 to-emerald-100 rounded-2xl p-8 hover-lift">
+                <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-calendar-alt text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Events & Workshops</h3>
+                <p class="text-gray-600 mb-6">
+                    Join our community events, webinars, and hands-on workshops led by industry experts.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Weekly Webinars</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Annual Conference</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Networking Events</li>
+                </ul>
+                <button class="w-full py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors">
+                    View Events
+                </button>
+            </div>
+
+            <div class="bg-gradient-to-br from-orange-50 to-red-100 rounded-2xl p-8 hover-lift">
+                <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-600 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-shield-alt text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Secure Solutions</h3>
+                <p class="text-gray-600 mb-6">
+                    Enterprise-grade security implementations and compliance consulting for data protection.
+                </p>
+                <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Security Audits</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Compliance Support</li>
+                    <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Risk Assessment</li>
+                </ul>
+                <button class="w-full py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors">
+                    Get Secure
+                </button>
+            </div>
+        </div>
+
+        <!-- Service Metrics -->
+        <div class="bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-12">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold text-white mb-2">500+</div>
+                    <div class="text-gray-300">Projects Delivered</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-white mb-2">98%</div>
+                    <div class="text-gray-300">Client Satisfaction</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-white mb-2">24/7</div>
+                    <div class="text-gray-300">Support Available</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-white mb-2">50+</div>
+                    <div class="text-gray-300">Expert Consultants</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPONENT: Consultants Registration -->
+<section id="consultants" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">Join Our Expert Network</h2>
+                <p class="text-gray-600 text-lg mb-8">
+                    Are you a data technology expert? Join our global network of consultants and connect 
+                    with clients who need your expertise. Build your profile, showcase your skills, and grow your business.
+                </p>
+                
+                <div class="space-y-6 mb-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-user-plus text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Create Your Profile</h3>
+                            <p class="text-gray-600">Showcase your expertise, experience, and specializations</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-handshake text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Connect with Clients</h3>
+                            <p class="text-gray-600">Get matched with projects that fit your skills and interests</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-chart-line text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Grow Your Business</h3>
+                            <p class="text-gray-600">Access premium tools and resources to scale your consulting practice</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white rounded-xl font-semibold hover:shadow-lg transition-all">
+                    <i class="fa-solid fa-rocket mr-2"></i>
+                    Apply as Consultant
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Quick Registration</h3>
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="John">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Doe">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="john.doe@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Specialization</label>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option>Data Engineering</option>
+                            <option>Data Science</option>
+                            <option>Machine Learning</option>
+                            <option>Business Intelligence</option>
+                            <option>Cloud Architecture</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Years of Experience</label>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option>1-3 years</option>
+                            <option>4-7 years</option>
+                            <option>8-12 years</option>
+                            <option>13+ years</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-primary text-white rounded-lg hover:bg-secondary transition-colors font-semibold">
+                        Submit Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPONENT: Vendors & Products -->
+<section id="vendors" class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Trusted Vendor Partners</h2>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                Discover cutting-edge data tools and technologies from our carefully curated vendor network. 
+                Find the perfect solutions for your data challenges.
+            </p>
+        </div>
+
+        <!-- Vendor Categories -->
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+            <button class="px-6 py-3 bg-primary text-white rounded-full font-medium">All Categories</button>
+            <button class="px-6 py-3 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">Analytics</button>
+            <button class="px-6 py-3 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">Cloud Platforms</button>
+            <button class="px-6 py-3 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">Machine Learning</button>
+            <button class="px-6 py-3 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">Visualization</button>
+            <button class="px-6 py-3 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-colors">Security</button>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8 mb-16">
+            <!-- Vendor 1 -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all hover-lift">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mr-4">
+                        <img class="w-12 h-12 object-contain" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP12.png" alt="snowflake logo data warehouse" />
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Snowflake</h3>
+                        <p class="text-gray-500">Cloud Data Platform</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    The world's leading cloud data platform that enables secure data sharing and analytics at scale.
+                </p>
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="flex text-yellow-400">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600 text-sm">4.8 (245 reviews)</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-primary">From $2/credit</span>
+                    <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors">
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vendor 2 -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all hover-lift">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center mr-4">
+                        <img class="w-12 h-12 object-contain" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP13.png" alt="tableau logo data visualization" />
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Tableau</h3>
+                        <p class="text-gray-500">Data Visualization</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    Powerful data visualization and business intelligence platform for data-driven decision making.
+                </p>
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="flex text-yellow-400">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600 text-sm">4.5 (189 reviews)</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-primary">From $70/user</span>
+                    <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors">
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vendor 3 -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all hover-lift">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mr-4">
+                        <img class="w-12 h-12 object-contain" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP14.png" alt="databricks logo machine learning platform" />
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Databricks</h3>
+                        <p class="text-gray-500">ML & Analytics Platform</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    Unified analytics platform for big data and machine learning with collaborative workspace.
+                </p>
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="flex text-yellow-400">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600 text-sm">4.7 (156 reviews)</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-primary">Custom Pricing</span>
+                    <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors">
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vendor 4 -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all hover-lift">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mr-4">
+                        <img class="w-12 h-12 object-contain" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP15.png" alt="looker logo business intelligence" />
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Looker</h3>
+                        <p class="text-gray-500">Business Intelligence</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    Modern BI and data platform that helps teams make better decisions with trusted data.
+                </p>
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="flex text-yellow-400">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600 text-sm">4.4 (203 reviews)</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-primary">From $5K/month</span>
+                    <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors">
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vendor 5 -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all hover-lift">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center mr-4">
+                        <img class="w-12 h-12 object-contain" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP16.png" alt="apache kafka logo streaming platform" />
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Apache Kafka</h3>
+                        <p class="text-gray-500">Event Streaming Platform</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    Distributed event streaming platform for high-performance data pipelines and streaming analytics.
+                </p>
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="flex text-yellow-400">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600 text-sm">4.6 (178 reviews)</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-primary">Open Source</span>
+                    <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors">
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vendor 6 -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-8 hover:shadow-xl transition-all hover-lift">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-xl flex items-center justify-center mr-4">
+                        <img class="w-12 h-12 object-contain" src="https://leanlivingjourney.com/wp-content/uploads/2025/10/BP17.png" alt="dbt logo data transformation" />
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">dbt</h3>
+                        <p class="text-gray-500">Data Transformation</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    The T in ELT. Transform data in your warehouse using SQL and software engineering best practices.
+                </p>
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="flex text-yellow-400">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600 text-sm">4.9 (134 reviews)</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-2xl font-bold text-primary">From $50/seat</span>
+                    <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button class="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white rounded-xl font-semibold hover:shadow-lg transition-all">
+                View All Vendors
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- COMPONENT: Members Area Preview -->
+<section id="members-area" class="py-20 bg-gradient-to-br from-gray-900 to-gray-800">
+    <div class="container mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="text-white">
+                <div class="inline-flex items-center px-4 py-2 bg-white bg-opacity-10 rounded-full mb-6">
+                    <i class="fa-solid fa-lock text-accent mr-2"></i>
+                    <span class="text-sm font-medium">Secure Members Only</span>
+                </div>
+                <h2 class="text-4xl font-bold mb-6">Exclusive Member Resources</h2>
+                <p class="text-gray-300 text-lg mb-8">
+                    Access premium content, exclusive whitepapers, advanced tutorials, and direct communication 
+                    with industry experts. Join our secure members area for enhanced learning and networking.
+                </p>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-download text-white text-sm"></i>
+                        </div>
+                        <span class="text-gray-300">Exclusive downloadable resources and templates</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-video text-white text-sm"></i>
+                        </div>
+                        <span class="text-gray-300">Premium video tutorials and masterclasses</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-users text-white text-sm"></i>
+                        </div>
+                        <span class="text-gray-300">Private community forums and discussions</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-calendar text-white text-sm"></i>
+                        </div>
+                        <span class="text-gray-300">Early access to events and new content</span>
+                    </div>
+                </div>
+
+                <div class="flex space-x-4">
+                    <button class="px-8 py-4 bg-accent text-white rounded-xl font-semibold hover:shadow-lg transition-all">
+                        Join Members Area
+                    </button>
+                    <button class="px-8 py-4 border-2 border-white text-white rounded-xl font-semibold hover:bg-white hover:text-gray-900 transition-all">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative">
+                <!-- Login Form Preview -->
+                <div class="bg-white rounded-2xl shadow-2xl p-8 relative z-10">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fa-solid fa-shield-alt text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Secure Member Login</h3>
+                        <p class="text-gray-600">Access your exclusive content</p>
+                    </div>
+                    
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="your.email@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                            <div class="relative">
+                                <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent pr-12" placeholder="••••••••">
+                                <button type="button" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded border-gray-300 text-primary focus:ring-primary">
+                                <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                            </label>
+                            <a href="#" class="text-sm text-primary hover:text-secondary">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold hover:shadow-lg transition-all">
+                            <i class="fa-solid fa-sign-in-alt mr-2"></i>
+                            Secure Login
+                        </button>
+                    </form>
+                    
+                    <div class="mt-6 text-center">
+                        <p class="text-gray-600 text-sm">Not a member yet?</p>
+                        <button class="text-primary hover:text-secondary font-medium">Join Today</button>
+                    </div>
+                </div>
+                
+                <!-- Decorative elements -->
+                <div class="absolute -top-6 -right-6 w-24 h-24 bg-accent opacity-20 rounded-full"></div>
+                <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-primary opacity-20 rounded-full"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPONENT: Newsletter Subscription -->
+<section id="newsletter" class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div class="bg-gradient-to-r from-primary to-secondary rounded-3xl p-12 text-center">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-4xl font-bold text-white mb-4">Stay Ahead of the Data Curve</h2>
+                <p class="text-xl text-gray-200 mb-8">
+                    Get weekly insights, industry trends, and exclusive content delivered straight to your inbox. 
+                    Join 25,000+ data professionals who trust our newsletter.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto mb-8">
+                    <input type="email" placeholder="Enter your email address" 
+                           class="flex-1 px-6 py-4 rounded-xl border-0 text-gray-800 placeholder-gray-500 focus:ring-4 focus:ring-white focus:ring-opacity-30">
+                    <button class="px-8 py-4 bg-white text-primary rounded-xl font-semibold hover:shadow-lg transition-all">
+                        <i class="fa-solid fa-paper-plane mr-2"></i>
+                        Subscribe Now
+                    </button>
+                </div>
+                
+                <div class="flex items-center justify-center space-x-8 text-white opacity-80">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-check-circle mr-2"></i>
+                        <span>Weekly insights</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-check-circle mr-2"></i>
+                        <span>No spam, ever</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-check-circle mr-2"></i>
+                        <span>Unsubscribe anytime</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPONENT: Testimonials -->
+<section id="testimonials" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">What Our Community Says</h2>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                Hear from data professionals who have transformed their careers and organizations with our guidance.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl p-8 shadow-lg hover-lift">
+                <div class="flex items-center mb-6">
+                    <img src="https://leanlivingjourney.com/wp-content/uploads/2025/10/images-5.jpeg" alt="Sarah Johnson" class="w-16 h-16 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-bold text-gray-800">Sarah Johnson</h4>
+                        <p class="text-gray-600">Senior Data Engineer, TechCorp</p>
+                    </div>
+                </div>
+                <div class="flex text-yellow-400 mb-4">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-gray-700 italic">
+                    "The consulting services helped us migrate to a modern data stack seamlessly. The expertise and 
+                    guidance were invaluable throughout our transformation journey."
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-8 shadow-lg hover-lift">
+                <div class="flex items-center mb-6">
+                    <img src="https://leanlivingjourney.com/wp-content/uploads/2025/10/images.jpeg" alt="Michael Chen" class="w-16 h-16 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-bold text-gray-800">Michael Chen</h4>
+                        <p class="text-gray-600">Data Scientist, StartupXYZ</p>
+                    </div>
+                </div>
+                <div class="flex text-yellow-400 mb-4">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-gray-700 italic">
+                    "The training programs are top-notch. I advanced my ML skills significantly and landed my dream job. 
+                    The hands-on approach and real-world projects made all the difference."
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-8 shadow-lg hover-lift">
+                <div class="flex items-center mb-6">
+                    <img src="https://leanlivingjourney.com/wp-content/uploads/2025/10/images-7.jpeg" alt="Emily Rodriguez" class="w-16 h-16 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-bold text-gray-800">Emily Rodriguez</h4>
+                        <p class="text-gray-600">VP of Analytics, Fortune 500</p>
+                    </div>
+                </div>
+                <div class="flex text-yellow-400 mb-4">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-gray-700 italic">
+                    "As a member of their exclusive network, I've gained access to insights and connections that have 
+                    been instrumental in scaling our analytics capabilities across the organization."
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPONENT: Call to Action -->
+<section id="cta" class="py-20 bg-gradient-to-br from-gray-900 to-gray-800">
+    <div class="container mx-auto px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl font-bold text-white mb-6">Ready to Transform Your Data Journey?</h2>
+            <p class="text-xl text-gray-300 mb-12">
+                Join thousands of data professionals who trust DataTech Insights for their growth and success. 
+                Whether you're looking for consulting, training, or community, we have the perfect solution for you.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-rocket text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Get Started Today</h3>
+                    <p class="text-gray-400">Begin your transformation journey</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Join the Community</h3>
+                    <p class="text-gray-400">Connect with like-minded professionals</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Scale Your Impact</h3>
+                    <p class="text-gray-400">Achieve measurable business results</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="px-10 py-4 bg-gradient-to-r from-primary to-secondary text-white rounded-xl font-semibold hover:shadow-xl transition-all text-lg">
+                    <i class="fa-solid fa-play mr-2"></i>
+                    Start Free Consultation
+                </button>
+                <button class="px-10 py-4 border-2 border-white text-white rounded-xl font-semibold hover:bg-white hover:text-gray-900 transition-all text-lg">
+                    <i class="fa-solid fa-calendar mr-2"></i>
+                    Book a Demo
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPONENT: Footer -->
+<footer id="footer" class="bg-gray-900 text-white py-16">
+    <div class="container mx-auto px-6">
+        <div class="grid lg:grid-cols-5 gap-12 mb-12">
+            <div class="lg:col-span-2">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-xl flex items-center justify-center mr-3">
+                        <i class="fa-solid fa-database text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold">DataTech Insights</h3>
+                        <p class="text-sm text-gray-400">Professional Data Solutions</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    Empowering data professionals worldwide with cutting-edge insights, comprehensive training, 
+                    and expert consulting services. Transform your data journey with us.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-semibold mb-6">Services</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Technology Consulting</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Data Training</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Events & Workshops</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Security Solutions</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Custom Development</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-semibold mb-6">Resources</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Whitepapers</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Case Studies</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Documentation</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">API Reference</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-semibold mb-6">Company</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Careers</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Partners</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 pt-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                    © 2025 DataTech Insights. All rights reserved. Empowering data professionals worldwide.
+                </p>
+                <div class="flex items-center space-x-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+
+// Header scroll effect
+window.addEventListener('scroll', function() {
+    const header = document.getElementById('header');
+    if (window.scrollY > 100) {
+        header.classList.add('shadow-xl');
+    } else {
+        header.classList.remove('shadow-xl');
+    }
+});
+
+// Form validation and submission
+document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        // Add form submission logic here
+        console.log('Form submitted');
+    });
+});
+</script>
+
+</body>
+</html>
